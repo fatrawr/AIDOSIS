@@ -4,6 +4,7 @@ import { Activity, ArrowRight, CalendarCheck, HeartPulse, ShieldCheck } from 'lu
 import Brand from '../../components/layout/Brand';
 import Button from '../../components/ui/Button';
 import Tag from '../../components/ui/Tag';
+import Logo from '../../components/ui/Logo';
 import '../../styles/components.css';
 import '../../styles/landing.css';
 
@@ -40,7 +41,7 @@ export default function Landing() {
         <div className="landing-art">
           <div className="art-orbit orbit-one" />
           <div className="art-orbit orbit-two" />
-          <div className="art-center"><span>✿</span><strong>AIDOSIS</strong><small>Listen · Guide · Connect</small></div>
+          <div className="art-center"><span><Logo size={64} /></span><strong>AIDOSIS</strong><small>Listen · Guide · Connect</small></div>
           <div className="floating-note note-a"><Activity /> Symptom check</div>
           <div className="floating-note note-b"><CalendarCheck /> Find the right doctor</div>
         </div>

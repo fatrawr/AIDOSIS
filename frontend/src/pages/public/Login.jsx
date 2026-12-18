@@ -4,6 +4,7 @@ import Brand from '../../components/layout/Brand';
 import Button from '../../components/ui/Button';
 import { useAuth } from '../../context/AuthContext';
 import { login } from '../../services/authService';
+import Logo from '../../components/ui/Logo';
 import '../../styles/components.css';
 import '../../styles/auth.css';
 
@@ -42,7 +43,7 @@ export default function Login() {
           <h1>Care that starts<br />with listening.</h1>
           <p>Describe how you feel. Get calm, sourced guidance, and the right doctor when you need one.</p>
         </div>
-        <span className="watermark">✿</span>
+        <span className="watermark"><Logo size={390} /></span>
       </div>
       <div className="auth-form-side">
         <form className="auth-form" onSubmit={submit}>

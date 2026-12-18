@@ -9,6 +9,7 @@ import Async from '../../components/ui/Async';
 import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
 import Stat from '../../components/ui/Stat';
+import Logo from '../../components/ui/Logo';
 import Tag from '../../components/ui/Tag';
 import '../../styles/dashboard.css';
 
@@ -25,7 +26,7 @@ export default function PatientDashboard() {
           <p>Tell AIDOSIS your symptoms in your own words.</p>
           <Link to="/patient/consult" className="btn light">Start symptom check</Link>
         </div>
-        <span>✿</span>
+        <span><Logo size={180} /></span>
       </div>
       <Async q={q}>
         {(d) => (

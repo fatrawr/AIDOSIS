@@ -7,6 +7,7 @@ import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
 import Tag from '../../components/ui/Tag';
+import Logo from '../../components/ui/Logo';
 import '../../styles/components.css';
 import '../../styles/consult.css';
 
@@ -50,7 +51,7 @@ export default function Consult() {
         <div>
           <Card className="chat-card">
             <div className="bot-line">
-              <span className="bot-avatar">✿</span>
+              <span className="bot-avatar"><Logo size={22} /></span>
               <div className="bubble">Hi, what symptoms are you noticing?</div>
             </div>
             {messages.map((m, i) =>
@@ -58,7 +59,7 @@ export default function Consult() {
                 <div className="user-bubble" key={i}>{m.content}</div>
               ) : (
                 <div className="bot-line" key={i}>
-                  <span className="bot-avatar">✿</span>
+                  <span className="bot-avatar"><Logo size={22} /></span>
                   <div className="bubble">{m.content}</div>
                 </div>
               )

@@ -7,6 +7,7 @@ import Async from '../../components/ui/Async';
 import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
 import '../../styles/components.css';
+import Logo from '../../components/ui/Logo';
 import '../../styles/consult.css';
 
 export default function ConsultSession() {
@@ -28,7 +29,7 @@ export default function ConsultSession() {
                 <div className="user-bubble" key={i}>{m.content}</div>
               ) : (
                 <div className="bot-line" key={i}>
-                  <span className="bot-avatar">✿</span>
+                  <span className="bot-avatar"><Logo size={22} /></span>
                   <div className="bubble">{m.content}</div>
                 </div>
               )
