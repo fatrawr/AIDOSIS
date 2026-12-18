@@ -1,0 +1,146 @@
+.filter-row select {
+  width: 100%;
+  border: 1px solid #dfe8e9;
+  border-radius: 8px;
+  background: white;
+  padding: 13px 14px;
+  color: #34515e;
+  outline: none;
+  font-size: 13px;
+}
+
+.filter-row select:focus {
+  border-color: #61aaa6;
+  box-shadow: 0 0 0 3px #dff1ed;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.doctor-book-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.doctor-list .card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 14px;
+  padding: 17px;
+}
+
+.doctor-card.chosen {
+  border-color: #80bdb5;
+  box-shadow: 0 0 0 2px #e2f2ef;
+}
+
+.doctor-avatar {
+  width: 48px;
+  height: 48px;
+}
+
+.doctor-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.doctor-info strong,
+.doctor-info span,
+.doctor-info small {
+  display: block;
+}
+
+.doctor-info strong {
+  font-size: 13px;
+}
+
+.doctor-info span {
+  font-size: 11px;
+  color: #75858d;
+  margin: 4px 0;
+}
+
+.doctor-info small {
+  font-size: 10px;
+  color: #187f82;
+}
+
+.booking-card h3 {
+  font-size: 14px;
+  margin: 18px 0;
+}
+
+.booking-card h4 {
+  font-size: 12px;
+  margin: 22px 0 12px;
+}
+
+.progress {
+  height: 4px;
+  background: #e5efee;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.progress span {
+  display: block;
+  width: 68%;
+  height: 100%;
+  background: #187f82;
+  border-radius: 5px;
+}
+
+.consent-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e6eded;
+  border-radius: 9px;
+  margin-bottom: 9px;
+  cursor: pointer;
+}
+
+.consent-option.active {
+  border-color: #6aa9a5;
+  background: #f2faf8;
+}
+
+.consent-option input {
+  accent-color: #187f82;
+  margin-top: 3px;
+}
+
+.consent-option b,
+.consent-option small {
+  display: block;
+  font-size: 11px;
+}
+
+.consent-option small {
+  color: #829097;
+  margin-top: 4px;
+}
+
+@media(max-width:1050px) {
+  .doctor-book-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:760px) {
+  .filter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-book-grid {
+    grid-template-columns: 1fr;
+  }
+}

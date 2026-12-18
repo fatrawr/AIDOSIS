@@ -1,0 +1,175 @@
+.consult-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 270px;
+  gap: 20px;
+}
+
+.chat-card {
+  padding: 24px;
+}
+
+.bot-line {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.bot-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e5f5f1;
+  color: #168486;
+  font-size: 22px;
+}
+
+.bubble {
+  padding: 13px 15px;
+  border: 1px solid #e7eeee;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #536a73;
+}
+
+.user-bubble {
+  background: #187f82;
+  color: white;
+  border-radius: 12px 12px 3px 12px;
+  padding: 14px 16px;
+  font-size: 13px;
+  max-width: 78%;
+  margin: 0 0 20px auto;
+}
+
+.message-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+  border: 1px solid #e5ecec;
+  padding: 7px;
+  border-radius: 10px;
+}
+
+.message-form input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  padding: 8px;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.result-panel {
+  margin-top: 20px;
+  border: 1px solid #d8eee5;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.result-panel.serious {
+  border-color: #f1d4d4;
+}
+
+.result-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: #e0f8e9;
+  color: #285d4a;
+}
+
+.serious .result-title {
+  background: #ffe5e5;
+  color: #a74646;
+}
+
+.result-title span {
+  display: grid;
+  place-items: center;
+  background: white;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+.result-title strong {
+  flex: 1;
+  font-size: 13px;
+}
+
+.result-panel>p {
+  padding: 0 17px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #61747c;
+}
+
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+  padding: 0 17px 17px;
+}
+
+.source-list div {
+  border: 1px solid #e8eeee;
+  border-radius: 8px;
+  padding: 10px;
+  display: grid;
+  gap: 5px;
+}
+
+.source-list small {
+  font-weight: 700;
+  color: #647982;
+}
+
+.source-list a {
+  font-size: 11px;
+  color: #187f82;
+  font-weight: 700;
+}
+
+.result-panel>.btn {
+  margin: 0 17px 15px;
+}
+
+.consult-aside .card {
+  margin-bottom: 16px;
+}
+
+.consult-aside h3 {
+  margin: 8px 0;
+}
+
+.consult-aside details {
+  font-size: 12px;
+  color: #187f82;
+  margin-top: 16px;
+}
+
+.consult-aside details p {
+  color: #73838a;
+  line-height: 1.6;
+}
+
+@media(max-width:760px) {
+  .consult-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .consult-aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .source-list {
+    grid-template-columns: 1fr;
+  }
+}

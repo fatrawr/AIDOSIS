@@ -1,0 +1,77 @@
+.calendar-card {
+  padding: 20px;
+}
+
+.fc {
+  font-size: 12px;
+}
+
+.fc .fc-toolbar-title {
+  font: 700 20px 'Playfair Display',serif;
+  color: #214555;
+}
+
+.fc .fc-button-primary {
+  background: #187f82;
+  border-color: #187f82;
+}
+
+.fc .fc-button-primary:hover {
+  background: #126c70;
+}
+
+.fc .fc-daygrid-event {
+  padding: 3px 4px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+.appointment-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-top: 1px solid #edf1f2;
+}
+
+.date-tile {
+  width: 58px;
+  height: 52px;
+  border-radius: 8px;
+  background: #e9f5f2;
+  color: #187f82;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  flex: none;
+}
+
+.date-tile b {
+  font-size: 13px;
+}
+
+.date-tile small {
+  font-size: 9px;
+}
+
+.appointment-row strong {
+  font-size: 13px;
+}
+
+.appointment-row p {
+  font-size: 11px;
+  color: #7b8990;
+  margin: 4px 0 0;
+}
+
+@media(max-width:760px) {
+  .appointment-row {
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+
+  .appointment-row .grow {
+    min-width: 55%;
+  }
+}
