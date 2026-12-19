@@ -43,7 +43,7 @@ export default function TriageWorkspace() {
     <Async q={q}>
       {(a) => (
         <>
-          <div className="mb-[22px] flex flex-wrap items-center gap-3.5 rounded-[13px] border border-[#e8eeee] bg-white px-5 py-[18px] shadow-[0_8px_24px_#123d4e08]">
+          <div className="mb-[22px] flex flex-wrap items-center gap-3.5 rounded-[13px] border border-[#e8eeee] bg-white px-5 py-[18px] shadow-[0_1px_3px_rgba(20,60,75,0.06)]">
             <Avatar name={a.patient_name} />
             <div className="min-w-0 flex-1">
               <h3 className="mb-[5px] text-[15px]">{a.patient_name}</h3>

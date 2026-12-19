@@ -14,7 +14,7 @@ export default {
         sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['"Playfair Display"', 'Georgia', 'serif'],
       },
-      boxShadow: { soft: '0 8px 24px rgba(20,60,75,.045)' },
+      boxShadow: { soft: '0 1px 3px rgba(20,60,75,.06)' },
     },
   },
   plugins: [],
