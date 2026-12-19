@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Brand from '../../components/layout/Brand';
+import AuthCard from '../../components/auth/AuthCard';
 import Button from '../../components/ui/Button';
 import { forgotPassword } from '../../services/authService';
-import '../../styles/components.css';
-import '../../styles/auth.css';
+import { inputCls, labelCls } from '../../components/ui/styles';
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -20,18 +19,13 @@ export default function ForgotPassword() {
   }
 
   return (
-    <div className="register-wrap">
-      <div className="register-card">
-        <Brand />
-        <h2>Reset your password</h2>
-        <p>Enter your email and we will send a reset link.</p>
-        <form onSubmit={submit}>
-          <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-          <Button type="submit">Send reset link</Button>
-          {msg.text && <p className={msg.error ? 'error' : 'success-msg'}>{msg.text}</p>}
-        </form>
-        <p className="auth-foot"><Link to="/login">Back to log in</Link></p>
-      </div>
-    </div>
+    <AuthCard title="Reset your password" subtitle="Enter your email and we will send a reset link.">
+      <form onSubmit={submit}>
+        <label className={labelCls}>Email<input className={inputCls} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
+        <Button type="submit" className="w-full">Send reset link</Button>
+        {msg.text && <p className={`mt-3 ${msg.error ? errorText : successText}`}>{msg.text}</p>}
+      </form>
+      <p className="mt-[23px] text-center text-xs"><Link className="font-bold text-brand-600 underline" to="/login">Back to log in</Link></p>
+    </AuthCard>
   );
 }

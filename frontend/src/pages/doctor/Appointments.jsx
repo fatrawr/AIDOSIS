@@ -5,11 +5,10 @@ import { listAppointments, updateAppointmentStatus } from '../../services/doctor
 import { formatDateTime } from '../../lib/format';
 import AppointmentRow from '../../components/appointments/AppointmentRow';
 import Async from '../../components/ui/Async';
-import Button from '../../components/ui/Button';
+import Button, { buttonClass } from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
 import Tabs from '../../components/ui/Tabs';
-import '../../styles/components.css';
 
 const TABS = ['Pending', 'Upcoming', 'Completed'];
 
@@ -34,7 +33,7 @@ export default function DoctorAppointments() {
                 actions={
                   <div className="flex gap-2">
                     {tab === 'Pending' && (<><Button onClick={() => decide(a.id, 'accepted')}>Accept</Button><Button variant="outline" onClick={() => decide(a.id, 'declined')}>Decline</Button></>)}
-                    <Link className="btn outline small" to={`/doctor/appointments/${a.id}`}>Triage workspace</Link>
+                    <Link className={buttonClass('outline', true)} to={`/doctor/appointments/${a.id}`}>Triage workspace</Link>
                   </div>
                 } />
             ))}

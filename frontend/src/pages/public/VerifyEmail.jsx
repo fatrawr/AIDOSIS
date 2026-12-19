@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import Brand from '../../components/layout/Brand';
+import AuthCard from '../../components/auth/AuthCard';
 import Button from '../../components/ui/Button';
 import useQuery from '../../hooks/useQuery';
 import { resendVerification, verifyEmail } from '../../services/authService';
-import '../../styles/components.css';
-import '../../styles/auth.css';
+import { errorText, inputCls, labelCls, successText } from '../../components/ui/styles';
 
 export default function VerifyEmail() {
   const { token } = useParams();
@@ -23,26 +22,22 @@ export default function VerifyEmail() {
   }
 
   return (
-    <div className="register-wrap">
-      <div className="register-card">
-        <Brand />
-        <h2>Account verification</h2>
-        {q.loading && <p>Verifying…</p>}
-        {!q.loading && !q.error && (
-          <>
-            <p className="success-msg">Your email is verified.</p>
-            <p className="auth-foot"><Link to="/login">Continue to log in</Link></p>
-          </>
-        )}
-        {q.error && (
-          <form onSubmit={resend}>
-            <p className="error">{q.error}</p>
-            <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-            <Button type="submit">Resend link</Button>
-            {msg && <p className="success-msg">{msg}</p>}
-          </form>
-        )}
-      </div>
-    </div>
+    <AuthCard title="Account verification">
+      {q.loading && <p>Verifying…</p>}
+      {!q.loading && !q.error && (
+        <>
+          <p className={successText}>Your email is verified.</p>
+          <p className="mt-[23px] text-center text-xs"><Link className="font-bold text-brand-600 underline" to="/login">Continue to log in</Link></p>
+        </>
+      )}
+      {q.error && (
+        <form onSubmit={resend}>
+          <p className={`${errorText} mb-4`}>{q.error}</p>
+          <label className={labelCls}>Email<input className={inputCls} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
+          <Button type="submit" className="w-full">Resend link</Button>
+          {msg && <p className={`mt-3 ${successText}`}>{msg}</p>}
+        </form>
+      )}
+    </AuthCard>
   );
 }

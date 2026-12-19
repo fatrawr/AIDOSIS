@@ -8,8 +8,7 @@ import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
 import Tag from '../../components/ui/Tag';
 import Toggle from '../../components/ui/Toggle';
-import '../../styles/components.css';
-import '../../styles/profile.css';
+import { cardTitle, inputCls, labelCls, muted, prefRow, profileGrid, textareaCls } from '../../components/ui/styles';
 
 const PREFS = [['appointment_reminders', 'Appointment reminders'], ['consultation_summaries', 'Consultation summaries'], ['security_updates', 'Account and security updates']];
 const FIELDS = [['name', 'Full name', 'text'], ['email', 'Email', 'email'], ['date_of_birth', 'Date of birth', 'date'], ['phone', 'Phone', 'tel']];
@@ -41,20 +40,20 @@ export default function PatientProfile() {
       <Async q={q}>
         {() =>
           form && (
-            <div className="profile-grid">
+            <div className={profileGrid}>
               <Card>
-                <div className="profile-top"><Avatar name={form.name} className="large" /><div><h3>{form.name}</h3><Tag tone="mint">Patient</Tag></div></div>
-                <div className="form-grid">
-                  {FIELDS.map(([k, label, type]) => <label key={k}>{label}<input type={type} value={form[k] || ''} onChange={set(k)} /></label>)}
-                  <label className="full">Allergies<textarea value={form.allergies || ''} onChange={set('allergies')} /></label>
-                  <label className="full">Medical history<textarea value={form.history || ''} onChange={set('history')} /></label>
+                <div className="mb-[25px] flex items-center gap-3.5"><Avatar name={form.name} size="lg" /><div><h3 className={cardTitle}>{form.name}</h3><Tag tone="mint">Patient</Tag></div></div>
+                <div className="grid gap-x-[15px] md:grid-cols-2">
+                  {FIELDS.map(([k, label, type]) => <label key={k} className={labelCls}>{label}<input className={inputCls} type={type} value={form[k] || ''} onChange={set(k)} /></label>)}
+                  <label className={`${labelCls} md:col-span-2`}>Allergies<textarea className={textareaCls} value={form.allergies || ''} onChange={set('allergies')} /></label>
+                  <label className={`${labelCls} md:col-span-2`}>Medical history<textarea className={textareaCls} value={form.history || ''} onChange={set('history')} /></label>
                 </div>
                 <Button onClick={save}>Save changes</Button>
-                {msg && <p className="muted">{msg}</p>}
+                {msg && <p className={muted}>{msg}</p>}
               </Card>
               <Card>
-                <h3>Notification preferences</h3>
-                {PREFS.map(([k, label]) => <div className="preference" key={k}><span>{label}</span><Toggle on={!!form.notification_prefs[k]} onChange={setPref(k)} label={label} /></div>)}
+                <h3 className={cardTitle}>Notification preferences</h3>
+                {PREFS.map(([k, label]) => <div className={prefRow} key={k}><span>{label}</span><Toggle on={!!form.notification_prefs[k]} onChange={setPref(k)} label={label} /></div>)}
               </Card>
             </div>
           )

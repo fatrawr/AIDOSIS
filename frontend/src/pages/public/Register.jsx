@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Brand from '../../components/layout/Brand';
+import AuthCard from '../../components/auth/AuthCard';
 import Button from '../../components/ui/Button';
+import Segmented from '../../components/ui/Segmented';
 import { register } from '../../services/authService';
-import '../../styles/components.css';
-import '../../styles/auth.css';
+import { inputCls, labelCls } from '../../components/ui/styles';
 
 export default function Register() {
   const [role, setRole] = useState('patient');
@@ -31,35 +31,26 @@ export default function Register() {
   }
 
   return (
-    <div className="register-wrap">
-      <div className="register-card">
-        <Brand />
-        <h2>Create your account</h2>
-        <p>Start with the details below.</p>
-        <form onSubmit={submit}>
-          <div className="segmented">
-            {['patient', 'doctor'].map((r) => (
-              <button key={r} type="button" className={`capitalize ${role === r ? 'selected' : ''}`} onClick={() => setRole(r)}>{r}</button>
-            ))}
-          </div>
-          <label>Full name<input value={form.name} onChange={set('name')} required /></label>
-          <label>Email<input type="email" value={form.email} onChange={set('email')} required /></label>
-          {role === 'doctor' && (
-            <>
-              <label>Specialty<input value={form.specialty} onChange={set('specialty')} required /></label>
-              <label>
-                Credentials (PDF / image)
-                <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" onChange={(e) => setFiles([...e.target.files])} required />
-              </label>
-              <p className="field-note">Doctor accounts need admin approval before the portal unlocks.</p>
-            </>
-          )}
-          <label>Password<input type="password" value={form.password} onChange={set('password')} required minLength="6" /></label>
-          <Button type="submit" disabled={busy}>{busy ? 'Creating…' : 'Create account'}</Button>
-          {msg.text && <p className={msg.error ? 'error' : 'success-msg'}>{msg.text}</p>}
-        </form>
-        <p className="auth-foot">Already registered? <Link to="/login">Log in</Link></p>
-      </div>
-    </div>
+    <AuthCard title="Create your account" subtitle="Start with the details below.">
+      <form onSubmit={submit}>
+        <Segmented options={['patient', 'doctor']} value={role} onChange={setRole} />
+        <label className={labelCls}>Full name<input className={inputCls} value={form.name} onChange={set('name')} required /></label>
+        <label className={labelCls}>Email<input className={inputCls} type="email" value={form.email} onChange={set('email')} required /></label>
+        {role === 'doctor' && (
+          <>
+            <label className={labelCls}>Specialty<input className={inputCls} value={form.specialty} onChange={set('specialty')} required /></label>
+            <label className={labelCls}>
+              Credentials (PDF / image)
+              <input className={inputCls} type="file" multiple accept=".pdf,.jpg,.jpeg,.png" onChange={(e) => setFiles([...e.target.files])} required />
+            </label>
+            <p className="-mt-2.5 mb-[18px] text-[11px] text-[#839198]">Doctor accounts need admin approval before the portal unlocks.</p>
+          </>
+        )}
+        <label className={labelCls}>Password<input className={inputCls} type="password" value={form.password} onChange={set('password')} required minLength="6" /></label>
+        <Button type="submit" disabled={busy} className="mt-[5px] w-full">{busy ? 'Creating…' : 'Create account'}</Button>
+        {msg.text && <p className={`mt-3 ${msg.error ? errorText : successText}`}>{msg.text}</p>}
+      </form>
+      <p className="mt-[23px] text-center text-xs text-[#6e7d85]">Already registered? <Link className="font-bold text-brand-600 underline" to="/login">Log in</Link></p>
+    </AuthCard>
   );
 }

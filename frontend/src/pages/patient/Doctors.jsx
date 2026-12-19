@@ -5,8 +5,7 @@ import { getDoctorFilters, listDoctors, searchDiseases } from '../../services/pa
 import Async from '../../components/ui/Async';
 import PageTitle from '../../components/ui/PageTitle';
 import DoctorCard from '../../components/doctors/DoctorCard';
-import '../../styles/components.css';
-import '../../styles/doctors.css';
+import { inputCls, linkCls } from '../../components/ui/styles';
 
 export default function Doctors() {
   const [params] = useSearchParams(); // ?specialty=&from=triage pre-filters the list
@@ -19,18 +18,18 @@ export default function Doctors() {
   return (
     <>
       <PageTitle title="Find a doctor" subtitle="Search by doctor name, specialty or disease." />
-      {params.get('from') === 'triage' && <p className="state-msg">Filtered from your AI consultation.</p>}
-      <div className="filter-row" style={{ gridTemplateColumns: 'repeat(4,minmax(0,1fr))' }}>
-        <input value={filters.q} onChange={set('q')} placeholder="Search" className="rounded-lg border border-[#dfe8e9] bg-white p-3 text-sm" />
-        <select value={filters.specialty} onChange={set('specialty')}>
+      {params.get('from') === 'triage' && <p className="p-7 text-center text-[13px] text-[#789097]">Filtered from your AI consultation.</p>}
+      <div className="mb-[22px] grid gap-3 md:grid-cols-4">
+        <input value={filters.q} onChange={set('q')} placeholder="Search" className={inputCls} />
+        <select className={inputCls} value={filters.specialty} onChange={set('specialty')}>
           <option value="">All specialties</option>
           {(options.data?.specialties || []).map((s) => <option key={s}>{s}</option>)}
         </select>
-        <select value={filters.city} onChange={set('city')}>
+        <select className={inputCls} value={filters.city} onChange={set('city')}>
           <option value="">Any city</option>
           {(options.data?.cities || []).map((c) => <option key={c}>{c}</option>)}
         </select>
-        <select value={filters.availability} onChange={set('availability')}>
+        <select className={inputCls} value={filters.availability} onChange={set('availability')}>
           <option value="">Any time</option>
           <option value="today">Today</option>
           <option value="this_week">This week</option>
@@ -39,11 +38,11 @@ export default function Doctors() {
       {(diseases.data || []).length > 0 && (
         <p className="mb-4 flex flex-wrap gap-3 text-xs">
           Diseases:
-          {diseases.data.map((d) => <Link key={d.slug} className="inline-link" to={`/patient/doctors/disease/${d.slug}`}>{d.name}</Link>)}
+          {diseases.data.map((d) => <Link key={d.slug} className={linkCls} to={`/patient/doctors/disease/${d.slug}`}>{d.name}</Link>)}
         </p>
       )}
       <Async q={doctors} isEmpty={(d) => !d.length} emptyText="No doctors match these filters.">
-        {(list) => <div className="doctor-list">{list.map((d) => <DoctorCard key={d.id} doctor={d} />)}</div>}
+        {(list) => <div>{list.map((d) => <DoctorCard key={d.id} doctor={d} />)}</div>}
       </Async>
     </>
   );

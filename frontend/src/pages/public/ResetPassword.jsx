@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import Brand from '../../components/layout/Brand';
+import AuthCard from '../../components/auth/AuthCard';
 import Button from '../../components/ui/Button';
 import { resetPassword } from '../../services/authService';
-import '../../styles/components.css';
-import '../../styles/auth.css';
+import { inputCls, labelCls } from '../../components/ui/styles';
 
 export default function ResetPassword() {
   const { token } = useParams();
@@ -26,18 +25,14 @@ export default function ResetPassword() {
   }
 
   return (
-    <div className="register-wrap">
-      <div className="register-card">
-        <Brand />
-        <h2>Choose a new password</h2>
-        <form onSubmit={submit}>
-          <label>New password<input type="password" minLength="6" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
-          <label>Confirm password<input type="password" minLength="6" value={confirm} onChange={(e) => setConfirm(e.target.value)} required /></label>
-          <Button type="submit" disabled={done}>Update password</Button>
-          {msg.text && <p className={msg.error ? 'error' : 'success-msg'}>{msg.text}</p>}
-        </form>
-        {done && <p className="auth-foot"><Link to="/login">Continue to log in</Link></p>}
-      </div>
-    </div>
+    <AuthCard title="Choose a new password">
+      <form onSubmit={submit}>
+        <label className={labelCls}>New password<input className={inputCls} type="password" minLength="6" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
+        <label className={labelCls}>Confirm password<input className={inputCls} type="password" minLength="6" value={confirm} onChange={(e) => setConfirm(e.target.value)} required /></label>
+        <Button type="submit" disabled={done} className="w-full">Update password</Button>
+        {msg.text && <p className={`mt-3 ${msg.error ? errorText : successText}`}>{msg.text}</p>}
+      </form>
+      {done && <p className="mt-[23px] text-center text-xs"><Link className="font-bold text-brand-600 underline" to="/login">Continue to log in</Link></p>}
+    </AuthCard>
   );
 }

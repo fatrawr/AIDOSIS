@@ -6,8 +6,7 @@ import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
 import AvailabilityEditor from './AvailabilityEditor';
-import '../../styles/components.css';
-import '../../styles/profile.css';
+import { inputCls, labelCls, textareaCls, cardTitle, muted, profileGrid } from '../../components/ui/styles';
 
 const FIELDS = [['name', 'Full name'], ['specialty', 'Specialty'], ['qualifications', 'Qualifications'], ['clinic', 'Clinic'], ['city', 'City']];
 
@@ -35,19 +34,19 @@ export default function DoctorProfile() {
       <Async q={q}>
         {() =>
           form && (
-            <div className="profile-grid">
+            <div className={profileGrid}>
               <Card>
-                <h3>Professional profile</h3>
-                <div className="form-grid">
-                  {FIELDS.map(([k, label]) => <label key={k}>{label}<input value={form[k] || ''} onChange={(e) => setForm({ ...form, [k]: e.target.value })} /></label>)}
-                  <label className="full">About<textarea value={form.about || ''} onChange={(e) => setForm({ ...form, about: e.target.value })} /></label>
+                <h3 className={cardTitle}>Professional profile</h3>
+                <div className="grid gap-x-[15px] md:grid-cols-2">
+                  {FIELDS.map(([k, label]) => <label key={k} className={labelCls}>{label}<input className={inputCls} value={form[k] || ''} onChange={(e) => setForm({ ...form, [k]: e.target.value })} /></label>)}
+                  <label className={`${labelCls} md:col-span-2`}>About<textarea className={textareaCls} value={form.about || ''} onChange={(e) => setForm({ ...form, about: e.target.value })} /></label>
                 </div>
               </Card>
               <Card>
-                <h3>Weekly availability</h3>
+                <h3 className={cardTitle}>Weekly availability</h3>
                 <AvailabilityEditor value={form.weekly_slots} onChange={(weekly_slots) => setForm({ ...form, weekly_slots })} />
               </Card>
-              <div><Button onClick={save}>Save profile</Button>{msg && <p className="muted">{msg}</p>}</div>
+              <div><Button onClick={save}>Save profile</Button>{msg && <p className={muted}>{msg}</p>}</div>
             </div>
           )
         }

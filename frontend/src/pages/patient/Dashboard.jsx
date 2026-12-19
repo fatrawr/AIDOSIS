@@ -9,9 +9,10 @@ import Async from '../../components/ui/Async';
 import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
 import Stat from '../../components/ui/Stat';
-import Logo from '../../components/ui/Logo';
 import Tag from '../../components/ui/Tag';
-import '../../styles/dashboard.css';
+import Logo from '../../components/ui/Logo';
+import { cardTitle, linkCls, rowCls, rowMeta, statsGrid } from '../../components/ui/styles';
+import { buttonClass } from '../../components/ui/Button';
 
 export default function PatientDashboard() {
   const { session } = useAuth();
@@ -20,53 +21,53 @@ export default function PatientDashboard() {
   return (
     <>
       <PageTitle title={`Hello, ${firstName(session.name)}`} subtitle="Here is your health at a glance." />
-      <div className="hero-cta">
+      <div className="relative mb-[25px] flex min-h-[175px] items-center justify-between overflow-hidden rounded-[14px] bg-brand-600 p-6 text-white md:min-h-[184px] md:px-[34px] md:py-[30px]">
         <div>
-          <h2>How are you feeling today?</h2>
-          <p>Tell AIDOSIS your symptoms in your own words.</p>
-          <Link to="/patient/consult" className="btn light">Start symptom check</Link>
+          <h2 className="mb-[7px] font-display text-2xl font-bold">How are you feeling today?</h2>
+          <p className="mb-[22px] text-[13px] text-[#d3ecea]">Tell AIDOSIS your symptoms in your own words.</p>
+          <Link to="/patient/consult" className={buttonClass('light')}>Start symptom check</Link>
         </div>
-        <span><Logo size={180} /></span>
+        <span className="absolute right-0 top-2.5 text-[#ffffff1b] md:right-[35px]"><Logo size={180} className="max-md:h-[130px] max-md:w-[130px]" /></span>
       </div>
       <Async q={q}>
         {(d) => (
           <>
-            <div className="stats-grid">
+            <div className={statsGrid}>
               <Stat label="UPCOMING" icon={CalendarDays} tone="mint" value={d.upcoming_appointments?.[0]?.doctor_name || 'None scheduled'} sub={formatDateTime(d.upcoming_appointments?.[0]?.scheduled_at)} />
               <Stat label="LATEST SUMMARY" icon={CheckCircle2} tone="green" value={d.recent_consultations?.[0]?.title || 'No consultations yet'} sub={d.recent_consultations?.[0]?.summary} />
               <Stat label="NOTIFICATIONS" icon={Bell} tone="blue" value={d.notifications?.length ?? 0} sub="Unread" />
             </div>
             <Card>
-              <div className="card-head">
-                <h3>Upcoming appointments</h3>
-                <Link to="/patient/appointments">View all <ChevronRight size={15} /></Link>
+              <div className="mb-2.5 flex items-center justify-between [&_h3]:mb-0">
+                <h3 className={cardTitle}>Upcoming appointments</h3>
+                <Link to="/patient/appointments" className={linkCls}>View all <ChevronRight size={15} /></Link>
               </div>
               {(d.upcoming_appointments || []).map((a) => (
-                <div className="recent-row" key={a.id}>
+                <div className={rowCls} key={a.id}>
                   <strong>{a.doctor_name}</strong>
-                  <span>{formatDateTime(a.scheduled_at)}</span>
+                  <span className={rowMeta}>{formatDateTime(a.scheduled_at)}</span>
                 </div>
               ))}
             </Card>
             <Card>
-              <div className="card-head">
-                <h3>Recent consultation summaries</h3>
-                <Link to="/patient/history">History <ChevronRight size={15} /></Link>
+              <div className="mb-2.5 flex items-center justify-between [&_h3]:mb-0">
+                <h3 className={cardTitle}>Recent consultation summaries</h3>
+                <Link to="/patient/history" className={linkCls}>History <ChevronRight size={15} /></Link>
               </div>
               {(d.recent_consultations || []).map((c) => (
-                <Link className="recent-row" key={c.id} to={`/patient/history/${c.id}`}>
+                <Link className={rowCls} key={c.id} to={`/patient/history/${c.id}`}>
                   <Tag tone={severityTone(c.severity)}>{c.severity}</Tag>
                   <strong>{c.title}</strong>
-                  <span>{formatDateTime(c.created_at)}</span>
+                  <span className={rowMeta}>{formatDateTime(c.created_at)}</span>
                 </Link>
               ))}
             </Card>
             <Card>
-              <h3>Notification center</h3>
+              <h3 className={cardTitle}>Notification center</h3>
               {(d.notifications || []).map((n) => (
-                <div className="recent-row" key={n.id}>
+                <div className={rowCls} key={n.id}>
                   <strong>{n.text}</strong>
-                  <span>{formatDateTime(n.created_at)}</span>
+                  <span className={rowMeta}>{formatDateTime(n.created_at)}</span>
                 </div>
               ))}
             </Card>

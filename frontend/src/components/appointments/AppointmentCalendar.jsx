@@ -4,7 +4,6 @@ import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import Card from '../ui/Card';
-import '../../styles/appointments.css';
 
 const COLORS = { pending: '#e7b64e', completed: '#278c69' };
 
@@ -17,7 +16,7 @@ export default function AppointmentCalendar({ items }) {
     borderColor: 'transparent',
   }));
   return (
-    <Card className="calendar-card">
+    <Card className="!p-5">
       <FullCalendar
         plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
         initialView="dayGridMonth"

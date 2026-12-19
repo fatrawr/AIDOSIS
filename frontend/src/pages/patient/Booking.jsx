@@ -8,8 +8,8 @@ import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
 import Toggle from '../../components/ui/Toggle';
-import '../../styles/components.css';
-import '../../styles/doctors.css';
+import ConsentOption from '../../components/ui/ConsentOption';
+import { buttonRow, checkLabel, errorText, prefRow } from '../../components/ui/styles';
 
 export default function Booking() {
   const { id } = useParams();
@@ -46,38 +46,32 @@ export default function Booking() {
       <PageTitle title={rescheduleId ? 'Reschedule appointment' : 'Book appointment'} />
       <Async q={doctor}>
         {(d) => (
-          <Card className="booking-card">
-            <h3>{d.name}</h3>
-            <h4>Pick a slot</h4>
+          <Card>
+            <h3 className="mb-[18px] text-sm">{d.name}</h3>
+            <h4 className="mb-3 text-xs font-bold">Pick a slot</h4>
             {(d.slots || []).map((s) => (
-              <label key={s.id} className={`consent-option ${slotId === s.id ? 'active' : ''}`}>
-                <input type="radio" checked={slotId === s.id} onChange={() => setSlotId(s.id)} />
-                <span><b>{formatDateTime(s.start)}</b></span>
-              </label>
+              <ConsentOption key={s.id} active={slotId === s.id} onSelect={() => setSlotId(s.id)} title={formatDateTime(s.start)} />
             ))}
             {!rescheduleId && (
               <>
-                <h4>Give this doctor consent to view your records?</h4>
+                <h4 className="mb-3 mt-[22px] text-xs font-bold">Give this doctor consent to view your records?</h4>
                 {[['yes', 'Yes, give consent', 'Choose reports to attach below.'], ['no', 'No, not now', 'You can grant access later in Privacy & Consent.']].map(([v, t, s]) => (
-                  <label key={v} className={`consent-option ${consent === v ? 'active' : ''}`}>
-                    <input type="radio" checked={consent === v} onChange={() => setConsent(v)} />
-                    <span><b>{t}</b><small>{s}</small></span>
-                  </label>
+                  <ConsentOption key={v} active={consent === v} onSelect={() => setConsent(v)} title={t} text={s} />
                 ))}
                 {consent === 'yes' && (
                   <Async q={reports} isEmpty={(r) => !r.length} emptyText="No reports uploaded.">
                     {(list) => list.map((r) => (
-                      <label key={r.id} className="check-label preference">
+                      <label key={r.id} className={`${checkLabel} ${prefRow}`}>
                         <span><input type="checkbox" checked={reportIds.includes(r.id)} onChange={() => toggleReport(r.id)} /> {r.name}</span>
                       </label>
                     ))}
                   </Async>
                 )}
-                <div className="preference"><span>Share AI summary with doctor</span><Toggle on={shareSummary} onChange={setShareSummary} label="Share AI summary" /></div>
+                <div className={prefRow}><span>Share AI summary with doctor</span><Toggle on={shareSummary} onChange={setShareSummary} label="Share AI summary" /></div>
               </>
             )}
-            {error && <p className="error">{error}</p>}
-            <div className="button-row">
+            {error && <p className={errorText}>{error}</p>}
+            <div className={buttonRow}>
               <Button variant="outline" onClick={() => nav(-1)}>Back</Button>
               <Button disabled={!slotId || busy} onClick={confirm}>Confirm</Button>
             </div>

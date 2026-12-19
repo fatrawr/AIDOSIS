@@ -6,8 +6,8 @@ import Async from '../../components/ui/Async';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
-import '../../styles/components.css';
-import '../../styles/reports.css';
+import { cardTitle, errorText, labelCls, linkCls, textareaCls } from '../../components/ui/styles';
+import ReportRow from '../../components/reports/ReportRow';
 
 export default function CredentialReview() {
   const { doctorId } = useParams();
@@ -31,16 +31,16 @@ export default function CredentialReview() {
         <>
           <PageTitle title={d.doctor.name} subtitle={[d.doctor.specialty, d.doctor.clinic].filter(Boolean).join(' · ')} />
           <Card>
-            <h3>Uploaded documents</h3>
+            <h3 className={cardTitle}>Uploaded documents</h3>
             {(d.documents || []).map((f) => (
-              <div className="report-row" key={f.id}><div className="file-icon">{f.type}</div><div className="grow"><strong>{f.name}</strong></div><a className="inline-link" href={f.url} target="_blank" rel="noreferrer">Open</a></div>
+              <ReportRow key={f.id} type={f.type} name={f.name} right={<a className={linkCls} href={f.url} target="_blank" rel="noreferrer">Open</a>} />
             ))}
           </Card>
           <Card>
-            <h3>Decision</h3>
-            <div className="form-grid"><label className="full">Note<textarea value={note} onChange={(e) => setNote(e.target.value)} /></label></div>
-            {error && <p className="error">{error}</p>}
-            <div className="button-row" style={{ justifyContent: 'flex-start' }}>
+            <h3 className={cardTitle}>Decision</h3>
+            <div className="grid gap-x-[15px] md:grid-cols-2"><label className={`${labelCls} md:col-span-2`}>Note<textarea className={textareaCls} value={note} onChange={(e) => setNote(e.target.value)} /></label></div>
+            {error && <p className={errorText}>{error}</p>}
+            <div className="mt-[18px] flex gap-2.5">
               <Button onClick={() => decide('approve')}>Approve</Button>
               <Button variant="outline" onClick={() => decide('request_info')}>Request info</Button>
               <Button variant="danger" onClick={() => decide('reject')}>Reject</Button>

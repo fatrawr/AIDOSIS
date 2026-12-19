@@ -7,7 +7,7 @@ import Async from '../../components/ui/Async';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import EmptyState from '../../components/ui/EmptyState';
-import '../../styles/components.css';
+import { errorText } from '../../components/ui/styles';
 
 /** Pending Verification Gate: shown instead of the portal until admin approves. */
 export default function DoctorGate() {
@@ -38,7 +38,7 @@ export default function DoctorGate() {
             <form onSubmit={resubmit} className="grid gap-3 justify-items-center">
               <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" onChange={(e) => setFiles([...e.target.files])} required />
               <Button type="submit">Resubmit credentials</Button>
-              {msg && <p className="error">{msg}</p>}
+              {msg && <p className={errorText}>{msg}</p>}
             </form>
           </Card>
         ) : (

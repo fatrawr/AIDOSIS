@@ -7,8 +7,8 @@ import Async from '../../components/ui/Async';
 import Avatar from '../../components/ui/Avatar';
 import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
-import '../../styles/components.css';
-import '../../styles/profile.css';
+import { cardTitle, muted, prefRow, profileGrid } from '../../components/ui/styles';
+import { buttonClass } from '../../components/ui/Button';
 
 export default function PatientDoctorProfile() {
   const { id } = useParams();
@@ -18,15 +18,15 @@ export default function PatientDoctorProfile() {
     <Async q={q}>
       {(d) => (
         <>
-          <PageTitle title={d.name} subtitle={[d.specialty, d.clinic].filter(Boolean).join(' · ')} action={<Link className="btn" to={`/patient/doctors/${id}/book`}>Book appointment</Link>} />
-          <div className="profile-grid">
+          <PageTitle title={d.name} subtitle={[d.specialty, d.clinic].filter(Boolean).join(' · ')} action={<Link className={buttonClass()} to={`/patient/doctors/${id}/book`}>Book appointment</Link>} />
+          <div className={profileGrid}>
             <Card>
-              <div className="profile-top"><Avatar name={d.name} className="large" /><div><h3>{d.name}</h3><p className="muted">{d.qualifications}</p></div></div>
+              <div className="mb-[25px] flex items-center gap-3.5"><Avatar name={d.name} size="lg" /><div><h3 className={cardTitle}>{d.name}</h3><p className={muted}>{d.qualifications}</p></div></div>
               <p>{d.about}</p>
             </Card>
             <Card>
-              <h3>Available slots</h3>
-              {(d.slots || []).map((s) => <div className="preference" key={s.id}>{formatDateTime(s.start)}</div>)}
+              <h3 className={cardTitle}>Available slots</h3>
+              {(d.slots || []).map((s) => <div className={prefRow} key={s.id}>{formatDateTime(s.start)}</div>)}
             </Card>
           </div>
         </>

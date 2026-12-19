@@ -1,22 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import Card from '../ui/Card';
 import Avatar from '../ui/Avatar';
-import Button from '../ui/Button';
-import '../../styles/doctors.css';
+import Card from '../ui/Card';
+import { buttonClass } from '../ui/Button';
 
 export default function DoctorCard({ doctor }) {
   return (
-    <Card className="doctor-card">
-      <Avatar name={doctor.name} className="doctor-avatar" />
-      <div className="doctor-info">
-        <strong>{doctor.name}</strong>
-        <span>{[doctor.specialty, doctor.clinic, doctor.city].filter(Boolean).join(' · ')}</span>
-        {doctor.next_slot && <small>{doctor.next_slot}</small>}
+    <Card className="!mb-3.5 flex items-center gap-[13px] !p-[17px]">
+      <Avatar name={doctor.name} size="md" />
+      <div className="min-w-0 flex-1">
+        <strong className="block text-[13px]">{doctor.name}</strong>
+        <span className="my-1 block text-[11px] text-[#75858d]">{[doctor.specialty, doctor.clinic, doctor.city].filter(Boolean).join(' · ')}</span>
+        {doctor.next_slot && <small className="block text-[10px] text-brand-600">{doctor.next_slot}</small>}
       </div>
-      <Link to={`/patient/doctors/${doctor.id}`}>
-        <Button variant="outline">View profile</Button>
-      </Link>
+      <Link to={`/patient/doctors/${doctor.id}`} className={buttonClass('outline')}>View profile</Link>
     </Card>
   );
 }

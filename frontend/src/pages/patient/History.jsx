@@ -8,9 +8,7 @@ import Async from '../../components/ui/Async';
 import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
 import Tag from '../../components/ui/Tag';
-import '../../styles/components.css';
-import '../../styles/doctors.css';
-import '../../styles/dashboard.css';
+import { filterRow, inputCls, rowCls, rowMeta } from '../../components/ui/styles';
 
 export default function History() {
   const [filters, setFilters] = useState({ from: '', to: '', severity: '' });
@@ -20,10 +18,10 @@ export default function History() {
   return (
     <>
       <PageTitle title="Consultation history" subtitle="Your past AI consultations." />
-      <div className="filter-row">
-        <input type="date" aria-label="From" value={filters.from} onChange={set('from')} className="rounded-lg border border-[#dfe8e9] bg-white p-3 text-sm" />
-        <input type="date" aria-label="To" value={filters.to} onChange={set('to')} className="rounded-lg border border-[#dfe8e9] bg-white p-3 text-sm" />
-        <select value={filters.severity} onChange={set('severity')}>
+      <div className={filterRow}>
+        <input type="date" aria-label="From" value={filters.from} onChange={set('from')} className={inputCls} />
+        <input type="date" aria-label="To" value={filters.to} onChange={set('to')} className={inputCls} />
+        <select className={inputCls} value={filters.severity} onChange={set('severity')}>
           <option value="">All severities</option>
           <option value="mild">Mild</option>
           <option value="moderate">Moderate</option>
@@ -34,10 +32,10 @@ export default function History() {
         {(items) => (
           <Card>
             {items.map((c) => (
-              <Link className="recent-row" key={c.id} to={`/patient/history/${c.id}`}>
+              <Link className={rowCls} key={c.id} to={`/patient/history/${c.id}`}>
                 <Tag tone={severityTone(c.severity)}>{c.severity}</Tag>
                 <strong>{c.title}</strong>
-                <span>{formatDateTime(c.created_at)}</span>
+                <span className={rowMeta}>{formatDateTime(c.created_at)}</span>
                 <ChevronRight size={15} />
               </Link>
             ))}

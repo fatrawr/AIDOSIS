@@ -7,11 +7,10 @@ import { formatDateTime } from '../../lib/format';
 import AppointmentCalendar from '../../components/appointments/AppointmentCalendar';
 import AppointmentRow from '../../components/appointments/AppointmentRow';
 import Async from '../../components/ui/Async';
-import Button from '../../components/ui/Button';
+import Button, { buttonClass } from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
 import Tabs from '../../components/ui/Tabs';
-import '../../styles/components.css';
 
 const TABS = ['Upcoming', 'Past', 'Calendar'];
 
@@ -26,7 +25,7 @@ export default function Appointments() {
 
   return (
     <>
-      <PageTitle title="Appointments" subtitle="Keep track of your visits." action={<Link className="btn" to="/patient/doctors"><Plus size={16} /> Book appointment</Link>} />
+      <PageTitle title="Appointments" subtitle="Keep track of your visits." action={<Link className={buttonClass()} to="/patient/doctors"><Plus size={16} /> Book appointment</Link>} />
       <Tabs tabs={TABS} value={tab} onChange={setTab} />
       <Async q={q} isEmpty={(d) => !d.length} emptyText="No appointments yet.">
         {(items) => {
@@ -44,10 +43,10 @@ export default function Appointments() {
                   status={a.status}
                   actions={
                     <div className="flex gap-2">
-                      <Link className="btn outline small" to={`/patient/appointments/${a.id}`}>Details</Link>
+                      <Link className={buttonClass('outline', true)} to={`/patient/appointments/${a.id}`}>Details</Link>
                       {tab === 'Upcoming' && (
                         <>
-                          <Link className="btn outline small" to={`/patient/doctors/${a.doctor_id}/book?reschedule=${a.id}`}>Reschedule</Link>
+                          <Link className={buttonClass('outline', true)} to={`/patient/doctors/${a.doctor_id}/book?reschedule=${a.id}`}>Reschedule</Link>
                           <Button variant="danger" onClick={() => cancel(a.id)}>Cancel</Button>
                         </>
                       )}

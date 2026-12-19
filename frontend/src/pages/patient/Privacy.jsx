@@ -6,7 +6,7 @@ import Async from '../../components/ui/Async';
 import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
 import Toggle from '../../components/ui/Toggle';
-import '../../styles/components.css';
+import { cardTitle, muted, prefRow, tableCls } from '../../components/ui/styles';
 
 /** Matrix: rows = doctor/appointment, columns = reports + AI summary. */
 export default function Privacy() {
@@ -25,8 +25,8 @@ export default function Privacy() {
           const columns = [...new Map(d.rows.flatMap((r) => r.items).map((i) => [`${i.type}:${i.id}`, i])).values()];
           return (
             <>
-              <Card className="table-scroll">
-                <table className="data-table">
+              <Card className="overflow-x-auto">
+                <table className={tableCls}>
                   <thead>
                     <tr><th>DOCTOR / APPOINTMENT</th>{columns.map((c) => <th key={`${c.type}:${c.id}`}>{c.label.toUpperCase()}</th>)}</tr>
                   </thead>
@@ -44,8 +44,8 @@ export default function Privacy() {
                 </table>
               </Card>
               <Card>
-                <h3>Change log</h3>
-                {(d.log || []).map((l) => <div className="preference" key={l.id}><span>{l.text}</span><span className="muted">{formatDateTime(l.at)}</span></div>)}
+                <h3 className={cardTitle}>Change log</h3>
+                {(d.log || []).map((l) => <div className={prefRow} key={l.id}><span>{l.text}</span><span className={muted}>{formatDateTime(l.at)}</span></div>)}
               </Card>
             </>
           );

@@ -7,8 +7,7 @@ import Async from '../../components/ui/Async';
 import Card from '../../components/ui/Card';
 import PageTitle from '../../components/ui/PageTitle';
 import Tag from '../../components/ui/Tag';
-import '../../styles/components.css';
-import '../../styles/triage.css';
+import { eyebrow, twoCol } from '../../components/ui/styles';
 
 export default function AuditEvent() {
   const { eventId } = useParams();
@@ -19,11 +18,11 @@ export default function AuditEvent() {
       {(e) => (
         <>
           <PageTitle title={`Event ${e.id}`} action={<Tag tone={statusTone(e.resolution_status)}>{e.resolution_status}</Tag>} />
-          <div className="triage-grid">
-            <Card><span className="eyebrow">PROMPT SNAPSHOT</span><p className="whitespace-pre-wrap text-sm">{e.prompt_snapshot}</p></Card>
-            <Card><span className="eyebrow">RESPONSE SNAPSHOT</span><p className="whitespace-pre-wrap text-sm">{e.response_snapshot}</p></Card>
+          <div className={twoCol}>
+            <Card><span className={eyebrow}>PROMPT SNAPSHOT</span><p className="whitespace-pre-wrap text-sm">{e.prompt_snapshot}</p></Card>
+            <Card><span className={eyebrow}>RESPONSE SNAPSHOT</span><p className="whitespace-pre-wrap text-sm">{e.response_snapshot}</p></Card>
           </div>
-          <Card><span className="eyebrow">FLAG REASON</span><p>{e.flag_reason}</p></Card>
+          <Card><span className={eyebrow}>FLAG REASON</span><p>{e.flag_reason}</p></Card>
         </>
       )}
     </Async>
